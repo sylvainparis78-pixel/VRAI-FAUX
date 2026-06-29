@@ -6,6 +6,27 @@
     <meta name="color-scheme" content="light">
     <title>Vrai ou Faux</title>
     <style>
+        /* --- BLOCAGE ABSOLU DU MODE SOMBRE --- */
+        /* Désactive le mode sombre automatique sur Chrome Android et les navigateurs basés sur Chromium */
+        :root {
+            color-scheme: light !important;
+            --forced-color-adjust: none !important;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body, #fullscreen-overlay {
+                background-color: #ffffff !important;
+                background: #ffffff !important;
+                color: #333333 !important;
+            }
+            h1 {
+                color: #2c3e50 !important;
+            }
+            .btn-choice {
+                background-color: #ffffff !important;
+            }
+        }
+
         /* --- Styles Généraux --- */
         * {
             box-sizing: border-box;
@@ -16,8 +37,8 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            /* Couleurs explicites pour contourner le mode sombre forcé du système */
-            background-color: #ffffff !important; 
+            background-color: #ffffff !important;
+            background: #ffffff !important;
             color: #333333 !important;
             display: flex;
             flex-direction: column;
@@ -39,7 +60,7 @@
         h1 {
             font-size: 1.5rem;
             margin-bottom: 2rem;
-            color: #2c3e50 !important; /* Couleur de texte sombre explicite */
+            color: #2c3e50 !important;
             font-weight: 600;
         }
 
@@ -59,7 +80,7 @@
             cursor: pointer;
             border-radius: 16px;
             overflow: hidden;
-            background-color: #ffffff !important; /* Fond de carte blanc explicite */
+            background-color: #ffffff !important;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -84,7 +105,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: #ffffff !important; /* Fond plein écran blanc forcé */
+            background-color: #ffffff !important;
+            background: #ffffff !important;
             display: flex;
             flex-direction: column;
             align-items: center;
